@@ -1,0 +1,3 @@
+run schemaview.w.
+
+quit.

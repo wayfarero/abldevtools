@@ -1,0 +1,224 @@
+{
+  "name": "abldevtools",
+  "displayName": "ABL Dev Tools",
+  "description": "Hybrid VS Code extension and extension pack for Progress OpenEdge (ABL) development by Wayfare — combining custom tooling (Schema View, OpenEdge Dev Studio Macros, Dev Server Deploy, ABL Index Markup) with OpenEdge ABL LSP, CrossWayAI, and ABLUnit Runner.",
+  "version": "1.4.1",
+  "publisher": "wayfare",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://git.wayfare.ro/oetools/openedgedevpack.git"
+  },
+  "engines": {
+    "vscode": "^1.107.0"
+  },
+  "categories": [
+    "Extension Packs",
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "4gl",
+    "abl",
+    "openedge",
+    "pdsoe",
+    "progress",
+    "wayfare"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "workspaceContains:**/openedge-project.json",
+    "onLanguage:abl"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Read-only views are available in untrusted workspaces; executing OpenEdge processes, macros, or deployments requires a trusted workspace."
+    }
+  },
+  "extensionPack": [
+    "riversidesoftware.openedge-abl-lsp",
+    "wayfare.crosswayai",
+    "wayfare.ablunitrunner"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "ablDevTools.schemaView.open",
+        "title": "Schema View",
+        "category": "ABL Dev Tools"
+      },
+      {
+        "command": "ablDevTools.deploy.deployChanges",
+        "title": "Deploy changes",
+        "category": "ABL Dev Tools"
+      },
+      {
+        "command": "ablDevTools.deploy.undeployChanges",
+        "title": "Undeploy changes",
+        "category": "ABL Dev Tools"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "ablDevTools.schemaView.open",
+          "when": "editorTextFocus && ablDevTools.hasOpenEdgeProject",
+          "group": "navigation"
+        },
+        {
+          "command": "ablDevTools.deploy.deployChanges",
+          "when": "editorTextFocus && resourceExtname =~ /^\\.(p|cls|w)$/i",
+          "group": "navigation"
+        },
+        {
+          "command": "ablDevTools.deploy.undeployChanges",
+          "when": "editorTextFocus && resourceExtname =~ /^\\.(p|cls|w)$/i && resourcePath in ablDevTools.deployedSourcePaths",
+          "group": "navigation"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "ablDevTools.deploy.deployChanges",
+          "when": "!explorerResourceIsFolder && resourceExtname =~ /^\\.(p|cls|w)$/i",
+          "group": "navigation"
+        },
+        {
+          "command": "ablDevTools.deploy.undeployChanges",
+          "when": "!explorerResourceIsFolder && resourceExtname =~ /^\\.(p|cls|w)$/i && resourcePath in ablDevTools.deployedSourcePaths",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "ablDevTools.deploy.deployChanges",
+          "when": "false"
+        },
+        {
+          "command": "ablDevTools.deploy.undeployChanges",
+          "when": "false"
+        }
+      ]
+    },
+    "views": {
+      "explorer": [
+        {
+          "type": "webview",
+          "id": "ablDevTools.deployMappings",
+          "name": "Deploy Mappings",
+          "when": "ablDevTools.hasOpenEdgeProject"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "ABL Dev Tools",
+      "properties": {
+        "ablDevTools.deploy.mappings": {
+          "type": "array",
+          "scope": "resource",
+          "default": [],
+          "description": "Workspace-level (file pattern, target directory) mappings used by Deploy changes to copy compiled .r files.",
+          "items": {
+            "type": "object",
+            "required": [
+              "pattern",
+              "targetDirectory"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "pattern": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Glob pattern matched against the workspace-relative or project-relative source file path (e.g. src/server/**/*.p)."
+              },
+              "targetDirectory": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Destination directory path (local path, relative workspace path, or UNC network share)."
+              }
+            }
+          }
+        },
+        "ablDevTools.indexMarkup.enabled": {
+          "type": "boolean",
+          "scope": "window",
+          "default": true,
+          "description": "Show CodeLens index markup lines above ABL query statements based on .xref files in the .builder folder."
+        },
+        "ablDevTools.indexMarkup.flags.wholeIndex": {
+          "type": "boolean",
+          "scope": "window",
+          "default": true,
+          "description": "Show index markup entries flagged with WHOLE-INDEX."
+        },
+        "ablDevTools.indexMarkup.flags.tableScan": {
+          "type": "boolean",
+          "scope": "window",
+          "default": true,
+          "description": "Show index markup entries flagged with TABLE-SCAN."
+        },
+        "ablDevTools.indexMarkup.flags.sortAccess": {
+          "type": "boolean",
+          "scope": "window",
+          "default": true,
+          "description": "Show index markup entries flagged with SORT-ACCESS."
+        },
+        "ablDevTools.indexMarkup.flags.tempTable": {
+          "type": "boolean",
+          "scope": "window",
+          "default": true,
+          "description": "Show index markup entries for TEMP-TABLE buffers."
+        },
+        "ablDevTools.indexMarkup.statements.for": {
+          "type": "boolean",
+          "scope": "window",
+          "default": true,
+          "description": "Show index markup above FOR statements (FOR EACH, FOR FIRST, FOR LAST)."
+        },
+        "ablDevTools.indexMarkup.statements.find": {
+          "type": "boolean",
+          "scope": "window",
+          "default": true,
+          "description": "Show index markup above FIND statements."
+        },
+        "ablDevTools.indexMarkup.statements.openQuery": {
+          "type": "boolean",
+          "scope": "window",
+          "default": true,
+          "description": "Show index markup above OPEN QUERY statements."
+        },
+        "ablDevTools.indexMarkup.statements.preselect": {
+          "type": "boolean",
+          "scope": "window",
+          "default": true,
+          "description": "Show index markup above PRESELECT statements."
+        },
+        "ablDevTools.indexMarkup.statements.canFind": {
+          "type": "boolean",
+          "scope": "window",
+          "default": true,
+          "description": "Show index markup above CAN-FIND expressions."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.js --production",
+    "compile": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "lint": "eslint src esbuild.js",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "vscode:prepublish": "npm run lint && npm run build",
+    "package": "vsce package --no-rewrite-relative-links"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.22.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.25.0",
+    "eslint": "^9.22.0",
+    "eslint-config-prettier": "^10.1.0",
+    "globals": "^16.0.0",
+    "prettier": "^3.5.0"
+  }
+}
