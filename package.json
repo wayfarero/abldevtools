@@ -5,9 +5,19 @@
   "version": "1.4.1",
   "publisher": "wayfare",
   "license": "MIT",
+  "licenses": [
+    {
+      "type": "MIT",
+      "url": "https://github.com/wayfarero/abldevtools/blob/main/LICENSE"
+    }
+  ],
+  "homepage": "https://github.com/wayfarero/abldevtools/blob/main/README.md",
   "repository": {
     "type": "git",
-    "url": "https://git.wayfare.ro/oetools/openedgedevpack.git"
+    "url": "https://github.com/wayfarero/abldevtools.git"
+  },
+  "bugs": {
+    "url": "https://github.com/wayfarero/abldevtools/issues"
   },
   "engines": {
     "vscode": "^1.107.0"
@@ -23,7 +33,9 @@
     "openedge",
     "pdsoe",
     "progress",
-    "wayfare"
+    "wayfare",
+    "tools",
+    "development"
   ],
   "main": "./dist/extension.js",
   "activationEvents": [
@@ -210,7 +222,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "vscode:prepublish": "npm run lint && npm run build",
-    "package": "vsce package --no-rewrite-relative-links"
+    "package": "vsce package"
   },
   "devDependencies": {
     "@eslint/js": "^9.22.0",
