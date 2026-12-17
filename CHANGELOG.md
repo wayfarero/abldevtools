@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.4.2] - 2026-12-17
+
+### Fixed
+
+- Extension package icon and metadata fixes.
+
 ## [1.4.1] - 2026-12-10
 
 ### Changed

@@ -2,9 +2,8 @@
   "name": "abldevtools",
   "displayName": "ABL Dev Tools",
   "description": "Hybrid VS Code extension and extension pack for Progress OpenEdge (ABL) development by Wayfare — combining custom tooling (Schema View, OpenEdge Dev Studio Macros, Dev Server Deploy, ABL Index Markup) with OpenEdge ABL LSP, CrossWayAI, and ABLUnit Runner.",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "publisher": "wayfare",
-  "license": "MIT",
   "licenses": [
     {
       "type": "MIT",
@@ -12,6 +11,7 @@
     }
   ],
   "homepage": "https://github.com/wayfarero/abldevtools/blob/main/README.md",
+  "icon": "resources/logo.png",
   "repository": {
     "type": "git",
     "url": "https://github.com/wayfarero/abldevtools.git"
@@ -28,14 +28,11 @@
     "Other"
   ],
   "keywords": [
-    "4gl",
     "abl",
-    "openedge",
-    "pdsoe",
-    "progress",
-    "wayfare",
+    "development",
     "tools",
-    "development"
+    "openedge",
+    "progress"
   ],
   "main": "./dist/extension.js",
   "activationEvents": [

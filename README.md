@@ -55,10 +55,9 @@ Open any compiled ABL file (`.p`, `.cls`, `.w`) or included `.i` file with class
 
 ## Release Notes
 
-### 1.4.1 - 2026-12-10
+### 1.4.2 - 2026-12-17
 
-- **Context-Aware `Undeploy changes` Visibility**: **`Undeploy changes`** now appears in the editor and Explorer right-click context menus only while the selected `.p`, `.cls`, or `.w` file has at least one tracked deployed `.r` file in `workspaceState`, automatically showing after deploy and hiding once all deployed targets for that file are removed.
-- **ABL Index Markup Nested Statement Placement**: Fixed statement anchoring so nested query statements (such as an inner `FOR EACH` using a named `DEFINE BUFFER` or include-defined buffer alias inside an outer multi-table `FOR EACH` join) each display their CodeLens index markup on their own nesting level instead of collapsing onto the outer statement. Improved header termination to ignore `table.field` dots, `:u`/`:t` string attributes, and `#`-prefixed block labels.
+- Extension package icon and metadata fixes.
 
 See [CHANGELOG.md](CHANGELOG.md) for previous versions and full details.
 
